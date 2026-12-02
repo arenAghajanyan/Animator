@@ -1,0 +1,104 @@
+My extensions add Fourier-series drawings to Animator and make drawings easier
+to explore, replay, and change.
+
+In short:
+- A "Write a word" box turns any word you type (up to 12 characters) into a new
+  drawing: a chain of spinning circles, worked out with a Fourier transform,
+  traces the word in one stroke, and the app writes the drawing's code for you.
+- New fourier, fourier_chain, sin and cos built-ins, and a "python" example
+  that writes "Python" with them.
+- Playback controls (pause, replay at any speed, recentre), four colouring
+  modes, a shape slider that works for every drawing, and pan and zoom.
+
+1. Write any word with a Fourier series
+Just under the drawing menu there is a "Write a word with spinning circles" box.
+Type a word of up to 12 characters (letters A to Z, digits 0 to 9, and spaces;
+lowercase letters are written as capitals and other characters are skipped; a
+counter shows how many of the 12 are used) and press Enter or the "Write it"
+button. The app then builds a brand-new Fourier drawing that writes that word,
+like the "python" example (section 2) but for any word:
+- Each character comes from a built-in single-stroke font: a few strokes per
+  letter, with some curved letters (such as O, C, S and G) made of many short
+  lines.
+- The strokes of the whole word are joined, in reading order, into one closed
+  path. The pen's moves between strokes and letters (and the move from the end
+  of the word back to its start) are straight lines.
+- That path is sampled at 1000 evenly spaced moments (the pen moves a little
+  faster between strokes, so the letters get most of them) and turned into
+  circles with a discrete Fourier transform. The biggest circles are kept (more
+  circles for longer words, about 40 per character, up to 360), so the chain's
+  tip follows the word closely.
+- The app writes the code for a new drawing named "write_WORD" (spaces become
+  underscores, as in "write_HELLO_WORLD"), using the fourier and fourier_chain
+  built-ins (section 2), adds it to the drawing menu, opens it in the editor,
+  and presses replay so the word writes itself. The pen's moves are drawn as
+  thin hairlines, and once the word is finished the circles and the hairlines
+  disappear, leaving just the word.
+The generated code is ordinary code in the editor, so it can be read, saved and
+edited like any other drawing. Writing a word that already has a drawing opens
+that drawing instead of replacing it. While a word drawing (or any drawing made
+with "+ New drawing…") is open, a delete button (a bin icon) beside the drawing
+menu removes it after asking to confirm; the built-in examples have no delete
+button, so they can't be lost by accident.
+Words are limited to 12 characters so that every letter still gets enough of the
+1000 moments to look clear and the drawing stays within the interpreter's step
+limit.
+
+2. Fourier built-ins and a drawing that writes "Python"
+Draw functions get new built-ins: sin(angle, radius) and cos(angle, radius),
+which return radius times the sine or cosine of an angle measured in thousandths
+of a turn, rounded to a whole number (so cos(0, 100) is 100 and cos(250, 100) is
+0); fourier(centre, circles, t), which returns the point at the end of a chain of
+rotating circles at time t; and fourier_chain(centre, circles, t), which returns
+the centre of every circle in that chain and the end point. Each circle is a list
+[frequency, dx, dy]: (dx, dy) is the circle's arm at time 0, in hundredths of a
+unit, and by time t (in thousandths of a turn) it has turned frequency * t
+thousandths of a turn.
+A "python" example in the drawing menu uses them to write the word "Python" with a
+single Fourier series: one chain of rotating circles, each riding on the edge of
+the one before it, whose tip traces every letter in one continuous stroke. Where
+the pen moves between letters, the trace is a thin hairline. The shape slider is
+time: at 0 the circles are at their start and nothing is traced, and at 100 the
+word is complete and the circles disappear, leaving just the word. The replay
+button plays time forward automatically, so the circles spin and the word writes
+itself; dragging the slider scrubs back and forth.
+
+3. Playback controls
+Next to the sliders there is a pause/play button, which stops the animation where
+it is and resumes it at the speed slider's speed, and a replay button, which
+draws the drawing again from the beginning and at the same time moves the shape
+slider from 0 up to 100, so drawings that use shape_slider as time (or that grow
+with it) play out by themselves; pressing it again while it runs stops it. The
+replay follows the speed slider: at 1x it takes about 4 seconds, at 0.5x twice
+as long, at 2x half as long, at 0 (or while paused) it holds still, and at a
+negative speed it runs back toward the start. Changing the speed while paused is
+remembered for when it plays again, and editing code while paused shows the new
+drawing at the paused moment instead of an empty canvas.
+
+4. Colouring options
+A colour menu under the canvas chooses how paths are coloured: a single colour
+picked with a colour picker; a gradient between two picked colours that runs
+across the drawing from left to right; a gradient between the two colours that
+runs along the drawing in the order its paths are listed; or a rainbow along the
+drawing. The choice applies to every drawing, and it is remembered by the browser.
+
+5. A shape slider that works for every drawing
+Drawings whose code uses shape_slider receive its value as before. For drawings
+whose code ignores shape_slider, the shape slider instead chooses how many of the
+drawing's paths are shown, in the order the code lists them: just the first path
+at 0, and every path at 100. The app tells the two kinds apart by running draw at
+a second slider value and checking whether the result changes.
+
+6. Moving around the drawing (pan, zoom, and recentre)
+The canvas fills the whole right-hand pane, and the drawing is never stretched.
+You can drag the canvas to move around, and scroll or pinch on a trackpad to zoom
+in and out around the point under the cursor. A faint outline marks the original
+-500 to 500 stage so you can keep your bearings. Whenever the code changes, a
+different drawing is opened, or the drawing is replayed, the view recentres
+before the drawing plays: if every path already fits on screen, the view goes
+back to the normal stage; if the drawing is too large, the view centres on it and
+zooms out just enough to show all of it. A recentre button (and double-clicking
+the canvas) does the same at any time. Moving the shape slider keeps the view
+where you left it. On a phone or other narrow screen, the canvas and its
+controls come first and the code sits underneath, and dragging on the canvas
+moves the drawing rather than the page.
