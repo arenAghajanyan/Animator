@@ -392,3 +392,28 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
    built-in examples. */
 .delete-btn { flex: none; padding: 4px 7px; font-size: 13px; }
 .delete-btn:hover { background: #5a2a3a; border-color: #8a4a5a; }
+
+/* ── Phones and other narrow screens ─────────────────────────────────────── */
+
+/* Too narrow for two columns: the animation and its controls come first, and
+   the code (with the write box) sits underneath; the page scrolls between
+   them. Dragging on the canvas still moves the drawing, not the page. */
+@media (max-width: 700px) {
+  html, body { height: auto; overflow: auto; }
+  .app {
+    flex-direction: column-reverse;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+  }
+  .anim-col { flex: none; height: 75vh; }
+  .code-col {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 85vh;
+    border-right: none;
+    border-top: 1px solid #3a3a5e;
+  }
+  .app.code-hidden .anim-col { height: 100vh; }
+}
