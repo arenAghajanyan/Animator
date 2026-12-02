@@ -24,10 +24,10 @@ like the "python" example (section 2) but for any word:
   path. The pen's moves between strokes and letters (and the move from the end
   of the word back to its start) are straight lines.
 - That path is sampled at 1000 evenly spaced moments (the pen moves a little
-  faster between strokes, so the letters get most of them) and turned into
-  circles with a discrete Fourier transform. The biggest circles are kept (more
-  circles for longer words, about 40 per character, up to 360), so the chain's
-  tip follows the word closely.
+  faster during its jumps between strokes than along the letters) and turned
+  into circles with a discrete Fourier transform. The biggest circles are kept
+  (40 for each letter plus 40, so more for longer words, up to 360), so the
+  chain's tip follows the word closely.
 - The app writes the code for a new drawing named "write_WORD" (spaces become
   underscores, as in "write_HELLO_WORLD"), using the fourier and fourier_chain
   built-ins (section 2), adds it to the drawing menu, opens it in the editor,
