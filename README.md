@@ -39,8 +39,8 @@ the same way.
   reveals their lines one by one.
 - **Colours:** one colour, a gradient across the drawing, a gradient along it,
   or a rainbow.
-- **Drawings are saved in your browser.** Word drawings can be deleted with
-  the 🗑 button next to the menu.
+- **Drawings are saved in your browser.** Any drawing except the built-in
+  examples can be deleted with the 🗑 button next to the menu.
 
 ## Built with
 
