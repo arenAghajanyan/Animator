@@ -322,20 +322,68 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .color-input::-webkit-color-swatch-wrapper { padding: 2px; }
 .color-input::-webkit-color-swatch { border: none; border-radius: 2px; }
 
-/* The write box: a short text field for a word to write with a Fourier series,
-   and its button. */
-.write-control { flex: 0 1 auto; gap: 8px; }
+/* The write box, under the code panel's header: a title, a text field with a
+   character counter and a button, and a one-line hint. */
+.write-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px 12px;
+  background: #15152e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.write-title {
+  color: #e8d8b0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.write-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .write-input {
-  width: 10em;
+  flex: 1;
   min-width: 0;
-  background: #0f0f1e;
+  background: #0d0d1a;
   color: #e8d8b0;
   border: 1px solid #4a4a8a;
   border-radius: 4px;
-  padding: 5px 8px;
+  padding: 6px 10px;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 13px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.write-input::placeholder { color: rgba(212, 197, 160, 0.35); text-transform: none; }
+.write-input::placeholder {
+  color: rgba(212, 197, 160, 0.4);
+  text-transform: none;
+  letter-spacing: normal;
+}
 .write-input:focus-visible { outline: 2px solid #8a8aca; outline-offset: 1px; }
+.write-count {
+  flex: none;
+  min-width: 3.2em;
+  text-align: right;
+  color: #8a7e68;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.write-btn {
+  flex: none;
+  padding: 6px 14px;
+  background: #4a4a8a;
+  color: #f4ead0;
+  border: 1px solid #6a6aaa;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.write-btn:hover:not(:disabled) { background: #5a5a9a; }
+.write-btn:disabled { opacity: 0.4; cursor: default; }
+.write-hint {
+  color: #8a7e68;
+  font-size: 11px;
+}
